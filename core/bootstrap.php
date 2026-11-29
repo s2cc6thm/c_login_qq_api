@@ -15,12 +15,12 @@ session_start();
 // 定义常量
 define('ROOT_PATH', dirname(__DIR__) . '/');
 define('CORE_PATH', __DIR__ . '/');
-define('APP_DEBUG', true);
+define('APP_DEBUG', false);
 
 // 自动加载
 spl_autoload_register(function ($class) {
     // 去掉 Core\ 命名空间前缀
-    if (strpos($class, 'Core\\') === 0) {
+    if (strpos($class, 'Core\') === 0) {
         $class = substr($class, 5);
     }
     $file = CORE_PATH . str_replace('\\', '/', $class) . '.php';

@@ -1,0 +1,16 @@
+# 本地私密配置（数据库账号、密钥等）
+core/config.local.php
+.env
+.env.*
+
+# 运行时缓存与编译产物
+runtime/cache/*
+!runtime/cache/.gitkeep
+
+# 本地安装锁与部署产物
+setup/install.lock
+
+# 编辑器与系统文件
+.DS_Store
+Thumbs.db
+*.swp
