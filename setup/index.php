@@ -95,8 +95,8 @@ if ($step === 2 && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
             
-            // 保存配置文件
-            $config = <<<PHP
+            // 私密数据库凭据写入未纳入 Git 的本地配置文件，避免提交到公开仓库
+            $localConfig = <<<PHP
 <?php
 return [
     'database' => [
@@ -107,15 +107,10 @@ return [
         'dbname'   => '{$dbName}',
         'charset'  => 'utf8mb4',
         'prefix'   => 'qlf_'
-    ],
-    'system' => [
-        'name'    => 'QQ快捷登录',
-        'version' => '1.0.0',
-        'debug'   => false
     ]
 ];
 PHP;
-            file_put_contents(dirname(__DIR__) . '/core/config.php', $config);
+            file_put_contents(dirname(__DIR__) . '/core/config.local.php', $localConfig);
             
             header('Location: index.php?step=3');
             exit;
@@ -172,8 +167,8 @@ if ($step === 2.5 && $_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             // skip 操作不需要处理
             
-            // 保存配置文件
-            $config = <<<PHP
+            // 私密数据库凭据写入未纳入 Git 的本地配置文件，避免提交到公开仓库
+            $localConfig = <<<PHP
 <?php
 return [
     'database' => [
@@ -184,15 +179,10 @@ return [
         'dbname'   => '{$dbName}',
         'charset'  => 'utf8mb4',
         'prefix'   => 'qlf_'
-    ],
-    'system' => [
-        'name'    => 'QQ快捷登录',
-        'version' => '1.0.0',
-        'debug'   => false
     ]
 ];
 PHP;
-            file_put_contents(dirname(__DIR__) . '/core/config.php', $config);
+            file_put_contents(dirname(__DIR__) . '/core/config.local.php', $localConfig);
             
             // 清空session
             unset($_SESSION['db_config']);
